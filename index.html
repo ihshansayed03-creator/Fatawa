@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>দারুল ইফতা - ফতোয়া প্রস্তুতকারক</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Kalpurush', sans-serif;
+            background-color: #f0f4f8;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .arabic-font {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            direction: rtl;
+        }
+        .bangla-font {
+            font-family: 'Kalpurush', sans-serif;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-area, #print-area * {
+                visibility: visible;
+            }
+            #print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 210mm;
+                min-height: 297mm;
+                padding: 15mm 20mm;
+                background: white;
+                box-shadow: none !important;
+            }
+            @page {
+                size: A4;
+                margin: 15mm 15mm 20mm 15mm;
+                @bottom-center {
+                    content: "পৃষ্ঠা " counter(page);
+                    font-family: 'Kalpurush', sans-serif;
+                    font-size: 11pt;
+                }
+            }
+            .first-page-header {
+                display: block;
+            }
+        }
+
+        .a4-preview {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm 20mm;
+            margin: auto;
+            background: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            color: #000;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- নেভিগেশন বার -->
+    <nav class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('home-section')">
+                <div class="w-11 h-11 rounded-xl bg-amber-400 text-emerald-950 font-extrabold text-2xl flex items-center justify-center shadow-md border-2 border-white">
+                    DI
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide">দারুল ইফতা</h1>
+                    <p class="text-xs text-emerald-200">ডিজিটাল ফতোয়া ম্যানেজমেন্ট</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span id="user-badge" class="hidden text-xs bg-emerald-900 px-3 py-1.5 rounded-full border border-emerald-500"></span>
+                <button onclick="showSection('home-section')" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg text-sm transition">
+                    <i class="fas fa-home"></i> হোম
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- মেইন কন্টেন্ট -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4">
+
+        <!-- ১. হোম স্ক্রিন -->
+        <section id="home-section" class="py-8">
+            <div class="text-center mb-10">
+                <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-600 text-amber-300 font-extrabold text-5xl flex items-center justify-center shadow-xl border-4 border-amber-400 mb-4">
+                    DI
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-emerald-900 mb-2">দারুল ইফতা</h2>
+                <p class="text-gray-600 max-w-xl mx-auto">দলীলসহ পূর্ণাঙ্গ ফতোয়া প্রস্তুত, ইমেইল অ্যাকাউন্টে সংরক্ষণ এবং A4 সাইজে PDF ও Word ফাইল ডাউনলোড করুন।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <div onclick="openFatwaEditor()" class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer border-t-4 border-emerald-600 text-center">
+                    <div class="w-16 h-16 mx-auto bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">ফতোয়া তৈরী করুন</h3>
+                    <p class="text-sm text-gray-500">নতুন ফতোয়া লিখুন ও ফাইল ডাউনলোড করুন</p>
+                </div>
+
+                <div onclick="showSection('auth-section')" class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer border-t-4 border-blue-600 text-center">
+                    <div class="w-16 h-16 mx-auto bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-user-lock"></i>
+                    </div>
+                    <h3 id="auth-card-title" class="text-xl font-bold text-gray-800 mb-1">লগইন করুন</h3>
+                    <p class="text-sm text-gray-500">অ্যাকাউন্ট খুলুন ও মাদরাসার নাম সেট করুন</p>
+                </div>
+
+                <div onclick="openSavedFatwas()" class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer border-t-4 border-amber-500 text-center">
+                    <div class="w-16 h-16 mx-auto bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">সংরক্ষিত ফতোয়া</h3>
+                    <p class="text-sm text-gray-500">ইমেইলে সেভ করা পূর্ববর্তী ফাইলসমূহ</p>
+                </div>
+
+                <div onclick="toggleDevModal(true)" class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 cursor-pointer border-t-4 border-purple-600 text-center">
+                    <div class="w-16 h-16 mx-auto bg-purple-100 text-purple-700 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">ডেভেলপার পরিচিতি</h3>
+                    <p class="text-sm text-gray-500">অ্যাপ নির্মাতার তথ্য ও যোগাযোগ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ২. লগইন ও মাদরাসা সেটিংস সেকশন -->
+        <section id="auth-section" class="hidden max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8 my-6">
+            <h2 class="text-2xl font-bold text-emerald-900 mb-6 border-b pb-3"><i class="fas fa-user-cog mr-2"></i>অ্যাকাউন্ট ও মাদরাসা সেটিংস</h2>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-1">আপনার ইমেইল অ্যাড্রেস *</label>
+                    <input type="email" id="user-email" placeholder="example@gmail.com" class="w-full border rounded-lg p-2.5 focus:ring-2 focus:ring-emerald-500 outline-none">
+                </div>
+
+                <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 space-y-3">
+                    <h3 class="font-bold text-emerald-800 text-sm">মাদরাসার নাম ও লোগো (চাইলে নিজের মাদরাসার নাম দিন)</h3>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">মাদরাসার নাম (বাংলা)</label>
+                        <input type="text" id="madrasah-bn" value="দারুননাজাত আইডিয়াল মাদরাসা কিতাব বিভাগ" class="w-full border rounded-lg p-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">মাদরাসার নাম (ইংরেজি)</label>
+                        <input type="text" id="madrasah-en" value="Darunnazat Ideal Madrasah kitab Division" class="w-full border rounded-lg p-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">মাদরাসার নাম (আরবি)</label>
+                        <input type="text" id="madrasah-ar" value="مدرسة دار النجاة ايديال الشعبة للكتاب" class="w-full border rounded-lg p-2 text-sm arabic-font text-right">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">বিভাগ</label>
+                        <input type="text" id="madrasah-dept" value="ইফতা বিভাগ" class="w-full border rounded-lg p-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600">মাদরাসার ঠিকানা</label>
+                        <input type="text" id="madrasah-address" value="পূর্ন বক্সনগর, সারুলিয়া, ডেমরা, ঢাকা" class="w-full border rounded-lg p-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">মাদরাসার লোগো এড করুন</label>
+                        <input type="file" id="madrasah-logo-input" accept="image/*" onchange="handleLogoUpload(event)" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700">
+                        <img id="logo-preview-thumb" class="hidden h-14 mt-2 rounded border p-1" alt="Logo Preview">
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button onclick="saveUserAccount()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition">
+                        <i class="fas fa-check-circle mr-1"></i> লগইন ও সেভ করুন
+                    </button>
+                    <button onclick="resetDefaultMadrasah()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-xl transition text-sm">
+                        ডিফল্ট রিসেট
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৩. ফতোয়া তৈরির এডিটর সেকশন -->
+        <section id="editor-section" class="hidden my-4">
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                <div class="flex justify-between items-center border-b pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-emerald-900"><i class="fas fa-file-signature mr-2"></i>নতুন ফতোয়া প্রস্তুত করুন</h2>
+                    <button onclick="saveFatwaProject()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg shadow text-sm">
+                        <i class="fas fa-cloud-upload-alt mr-1"></i> ইমেইলে সেভ করুন
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">ফতোয়া নং</label>
+                        <input type="text" id="f-no" placeholder="যেমন: ১০১/২০২৬" class="w-full border rounded-lg p-2.5">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">১ম কলাম: তারিখ</label>
+                        <input type="text" id="f-date" placeholder="যেমন: ৩০ নভেম্বর ২০২৬ ইং" class="w-full border rounded-lg p-2.5">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">২য় কলাম: বিষয়</label>
+                        <input type="text" id="f-subject" placeholder="ফতোয়ার বিষয় লিখুন" class="w-full border rounded-lg p-2.5">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-gray-700 mb-1">৩য় কলাম: প্রশ্ন</label>
+                    <textarea id="f-question" rows="4" placeholder="প্রশ্নকারীর বিস্তারিত প্রশ্ন এখানে লিখুন..." class="w-full border rounded-lg p-2.5"></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-gray-700 mb-1">৪র্থ কলাম: প্রশ্নকারীর নাম ও ঠিকানা</label>
+                    <input type="text" id="f-questioner" placeholder="যেমন: মুহাম্মদ আব্দুল্লাহ, ডেমরা, ঢাকা" class="w-full border rounded-lg p-2.5">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-gray-700 mb-1">৫ম কলাম: জবাব</label>
+                    <textarea id="f-answer" rows="6" placeholder="শরয়ী সমাধান ও বিস্তারিত উত্তর এখানে লিখুন..." class="w-full border rounded-lg p-2.5"></textarea>
+                </div>
+
+                <!-- ৬ষ্ঠ কলাম: দলীল সেকশন -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="text-base font-bold text-emerald-900">৬ষ্ঠ কলাম: الادلة الشرعية (দলীল - সর্বোচ্চ ২০টি)</label>
+                        <button type="button" onclick="addDalilField()" id="add-dalil-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm px-3 py-1.5 rounded-lg shadow">
+                            <i class="fas fa-plus mr-1"></i> নতুন দলীল যোগ করুন
+                        </button>
+                    </div>
+                    <div id="dalil-container" class="space-y-4"></div>
+                </div>
+
+                <!-- অ্যাকশন বাটনসমূহ -->
+                <div class="flex flex-wrap gap-3 justify-center border-t pt-5">
+                    <button onclick="generatePreview()" class="bg-teal-700 hover:bg-teal-800 text-white font-bold px-6 py-3 rounded-xl shadow">
+                        <i class="fas fa-eye mr-2"></i> প্রিভিউ দেখুন
+                    </button>
+                    <button onclick="downloadPDF()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl shadow">
+                        <i class="fas fa-file-pdf mr-2"></i> পিডিএফ ডাউনলোড
+                    </button>
+                    <button onclick="downloadWord()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl shadow">
+                        <i class="fas fa-file-word mr-2"></i> ওয়ার্ড ফাইল ডাউনলোড
+                    </button>
+                </div>
+            </div>
+
+            <!-- A4 লাইভ প্রিভিউ এরিয়া -->
+            <div class="overflow-x-auto pb-8">
+                <p class="text-center text-sm text-gray-500 mb-2"><i class="fas fa-info-circle"></i> A4 সাইজের ফাইনাল আউটপুট প্রিভিউ:</p>
+                <div id="print-area" class="a4-preview"></div>
+            </div>
+        </section>
+
+        <!-- ৪. সংরক্ষিত ফতোয়া তালিকা সেকশন -->
+        <section id="saved-section" class="hidden max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 my-6">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h2 class="text-2xl font-bold text-emerald-900"><i class="fas fa-archive mr-2"></i>সংরক্ষিত ফতোয়াসমূহ</h2>
+                <span id="saved-email-label" class="text-sm text-gray-600 font-semibold"></span>
+            </div>
+            <div id="saved-list" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- ডেভেলপার পরিচিতি মোডাল -->
+    <div id="dev-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl relative">
+            <button onclick="toggleDevModal(false)" class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-2xl">&times;</button>
+            <div class="w-20 h-20 mx-auto bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center text-3xl font-bold mb-3 border-2 border-emerald-600">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">ডেভেলপার পরিচিতি</h3>
+            <div class="mt-4 space-y-2 text-gray-700 bg-gray-50 p-4 rounded-xl border">
+                <p class="font-bold text-lg text-emerald-800">মোহাম্মদ আমীমুল ইহসান</p>
+                <p class="text-sm"><i class="fas fa-envelope text-emerald-600 mr-2"></i>যোগাযোগ : ihshansayed03@gmail.com</p>
+                <p class="text-sm"><i class="fas fa-phone-alt text-emerald-600 mr-2"></i>মোবাইল : 01841458520</p>
+            </div>
+            <button onclick="toggleDevModal(false)" class="mt-5 w-full bg-emerald-700 text-white py-2 rounded-lg font-bold">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <!-- ফুটার -->
+    <footer class="bg-gray-900 text-gray-300 text-center py-4 text-sm mt-auto">
+        <p>copyright by Muhammad Amimul ihshan</p>
+    </footer>
+
+    <script>
+        const arabicNumbers = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '١٠', '١١', '١٢', '١٣', '١٤', '١٥', '١٦', '١٧', '١٨', '١٩', '٢٠'];
+        let dalilCount = 0;
+        let currentLogoBase64 = "";
+
+        const defaultMadrasah = {
+            bn: "দারুননাজাত আইডিয়াল মাদরাসা কিতাব বিভাগ",
+            en: "Darunnazat Ideal Madrasah kitab Division",
+            ar: "مدرسة دار النجاة ايديال الشعبة للكتاب",
+            dept: "ইফতা বিভাগ",
+            address: "পূর্ন বক্সনগর, সারুলিয়া, ডেমরা, ঢাকা",
+            logo: ""
+        };
+
+        window.onload = function() {
+            loadUserProfile();
+            addDalilField();
+            document.getElementById('f-date').value = new Date().toLocaleDateString('bn-BD');
+            generatePreview();
+        };
+
+        function showSection(sectionId) {
+            ['home-section', 'auth-section', 'editor-section', 'saved-section'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        function toggleDevModal(show) {
+            const modal = document.getElementById('dev-modal');
+            modal.classList.toggle('hidden', !show);
+            modal.classList.toggle('flex', show);
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentLogoBase64 = e.target.result;
+                const thumb = document.getElementById('logo-preview-thumb');
+                thumb.src = currentLogoBase64;
+                thumb.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveUserAccount() {
+            const email = document.getElementById('user-email').value.trim();
+            if (!email) {
+                alert("অনুগ্রহ করে আপনার ইমেইল অ্যাড্রেস দিন!");
+                return;
+            }
+            const profile = {
+                email: email,
+                bn: document.getElementById('madrasah-bn').value.trim() || defaultMadrasah.bn,
+                en: document.getElementById('madrasah-en').value.trim() || defaultMadrasah.en,
+                ar: document.getElementById('madrasah-ar').value.trim() || defaultMadrasah.ar,
+                dept: document.getElementById('madrasah-dept').value.trim() || defaultMadrasah.dept,
+                address: document.getElementById('madrasah-address').value.trim() || defaultMadrasah.address,
+                logo: currentLogoBase64
+            };
+            localStorage.setItem('darul_ifta_active_user', email);
+            localStorage.setItem('darul_ifta_profile_' + email, JSON.stringify(profile));
+            loadUserProfile();
+            alert("লগইন এবং মাদরাসার তথ্য সফলভাবে সংরক্ষিত হয়েছে!");
+            showSection('home-section');
+        }
+
+        function resetDefaultMadrasah() {
+            document.getElementById('madrasah-bn').value = defaultMadrasah.bn;
+            document.getElementById('madrasah-en').value = defaultMadrasah.en;
+            document.getElementById('madrasah-ar').value = defaultMadrasah.ar;
+            document.getElementById('madrasah-dept').value = defaultMadrasah.dept;
+            document.getElementById('madrasah-address').value = defaultMadrasah.address;
+            currentLogoBase64 = "";
+            document.getElementById('logo-preview-thumb').classList.add('hidden');
+        }
+
+        function getActiveProfile() {
+            const activeEmail = localStorage.getItem('darul_ifta_active_user');
+            if (activeEmail) {
+                const saved = localStorage.getItem('darul_ifta_profile_' + activeEmail);
+                if (saved) return JSON.parse(saved);
+            }
+            return { email: "", ...defaultMadrasah };
+        }
+
+        function loadUserProfile() {
+            const profile = getActiveProfile();
+            if (profile.email) {
+                document.getElementById('user-email').value = profile.email;
+                document.getElementById('user-badge').innerText = profile.email;
+                document.getElementById('user-badge').classList.remove('hidden');
+                document.getElementById('auth-card-title').innerText = "প্রোফাইল ও সেটিংস";
+            }
+            document.getElementById('madrasah-bn').value = profile.bn;
+            document.getElementById('madrasah-en').value = profile.en;
+            document.getElementById('madrasah-ar').value = profile.ar;
+            document.getElementById('madrasah-dept').value = profile.dept;
+            document.getElementById('madrasah-address').value = profile.address;
+            currentLogoBase64 = profile.logo || "";
+            if (currentLogoBase64) {
+                const thumb = document.getElementById('logo-preview-thumb');
+                thumb.src = currentLogoBase64;
+                thumb.classList.remove('hidden');
+            }
+        }
+
+        function addDalilField(kitab = "", text = "") {
+            if (dalilCount >= 20) {
+                alert("সর্বোচ্চ ২০টি দলীল যোগ করা যাবে!");
+                return;
+            }
+            dalilCount++;
+            const idx = dalilCount;
+            const arNum = arabicNumbers[idx - 1];
+
+            const container = document.getElementById('dalil-container');
+            const div = document.createElement('div');
+            div.className = "bg-white p-3 rounded-lg border shadow-sm dalil-item";
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold text-sm text-emerald-700">দলীল নং ${idx} (${arNum})</span>
+                    ${idx > 1 ? `<button type="button" onclick="removeDalil(this)" class="text-red-500 text-xs hover:underline">মুছুন</button>` : ''}
+                </div>
+                <div class="mb-2">
+                    <input type="text" class="dalil-kitab w-full border rounded p-2 text-right arabic-font text-lg" placeholder="কিতাবের নাম (যেমন: البدايع الصنائع)" value="${kitab}">
+                </div>
+                <div>
+                    <textarea rows="2" class="dalil-text w-full border rounded p-2 text-right arabic-font text-lg" placeholder="আরবি ইবারত লিখুন (যেমন: الصلاة فرض)">${text}</textarea>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeDalil(btn) {
+            btn.closest('.dalil-item').remove();
+            dalilCount--;
+        }
+
+        function openFatwaEditor() {
+            showSection('editor-section');
+            generatePreview();
+        }
+
+        function generatePreview() {
+            const profile = getActiveProfile();
+            const fNo = document.getElementById('f-no').value || "........";
+            const fDate = document.getElementById('f-date').value || "........";
+            const fSubject = document.getElementById('f-subject').value || "........";
+            const fQuestion = document.getElementById('f-question').value.replace(/
+/g, '<br>') || "........";
+            const fQuestioner = document.getElementById('f-questioner').value || "........";
+            const fAnswer = document.getElementById('f-answer').value.replace(/
+/g, '<br>') || "........";
+
+            let dalilsHTML = "";
+            const dalilItems = document.querySelectorAll('.dalil-item');
+            dalilItems.forEach((item, index) => {
+                const kitab = item.querySelector('.dalil-kitab').value.trim();
+                const text = item.querySelector('.dalil-text').value.trim().replace(/
+/g, '<br>');
+                if (kitab || text) {
+                    const arNum = arabicNumbers[index];
+                    const intro = index === 0 ? `(${arNum}) جاء في ` : `(${arNum}) وجاء في `;
+                    dalilsHTML += `
+                        <div style="margin-bottom: 10px; text-align: right;" class="arabic-font">
+                            <div style="font-weight: bold; font-size: 16pt; color: #064e3b;">${intro} ${kitab}</div>
+                            <div style="font-size: 15pt; line-height: 1.8;">${text}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            const logoHTML = profile.logo ? `<img src="${profile.logo}" style="height: 65px; width: 65px; object-fit: contain; margin: 0 auto 5px auto; display: block;">` : '';
+
+            const html = `
+                <div class="first-page-header" style="text-align: center; border-bottom: 3px double #065f46; padding-bottom: 10px; margin-bottom: 15px;">
+                    ${logoHTML}
+                    <div class="bangla-font" style="font-size: 20pt; font-weight: bold; color: #065f46; line-height: 1.2;">
+                        ${profile.bn}
+                    </div>
+                    <div style="font-family: Georgia, serif; font-size: 13pt; font-weight: bold; color: #1e3a8a; letter-spacing: 0.5px;">
+                        ${profile.en}
+                    </div>
+                    <div class="arabic-font" style="font-size: 18pt; font-weight: bold; color: #991b1b; line-height: 1.3;">
+                        ${profile.ar}
+                    </div>
+                    <div class="bangla-font" style="display: inline-block; background-color: #065f46; color: #ffffff; padding: 2px 18px; border-radius: 15px; font-size: 13pt; font-weight: bold; margin-top: 4px;">
+                        ${profile.dept}
+                    </div>
+                </div>
+
+                <div class="bangla-font" style="display: flex; justify-content: space-between; font-size: 12pt; font-weight: bold; margin-bottom: 15px;">
+                    <span>ফতোয়া নং : ${fNo}</span>
+                    <span>তারিখ : ${fDate}</span>
+                </div>
+
+                <div class="bangla-font" style="font-size: 12.5pt; margin-bottom: 12px; line-height: 1.5;">
+                    মাননীয় মুফতী সাহেব<br>
+                    ${profile.bn}<br>
+                    ${profile.address}
+                </div>
+
+                <div class="bangla-font" style="font-size: 13pt; font-weight: bold; margin-bottom: 10px;">
+                    বিষয় : ${fSubject}
+                </div>
+
+                <div style="text-align: center; font-size: 16pt; font-weight: bold; margin: 8px 0;" class="arabic-font">
+                    السلام عليكم ورحمه الله
+                </div>
+
+                <div class="bangla-font" style="font-size: 12.5pt; text-align: justify; margin-bottom: 12px;">
+                    <strong>মুহতারাম,</strong> ${fQuestion}
+                </div>
+
+                <div class="bangla-font" style="text-align: right; font-size: 12pt; margin-bottom: 18px;">
+                    <strong>নিবেদক</strong><br>
+                    ${fQuestioner}
+                </div>
+
+                <div style="border-top: 1px solid #cbd5e1; padding-top: 12px; margin-bottom: 15px;">
+                    <div class="arabic-font" style="text-align: center; font-size: 15pt; font-weight: bold; margin-bottom: 6px;">
+                        بسم الله الرحمن الرحيم &nbsp; | &nbsp; حامدا ومصليا ومسلما
+                    </div>
+                    <div class="bangla-font" style="font-size: 13pt; font-weight: bold; color: #065f46; margin-bottom: 5px;">
+                        জবাব :
+                    </div>
+                    <div class="bangla-font" style="font-size: 12.5pt; text-align: justify;">
+                        ${fAnswer}
+                    </div>
+                </div>
+
+                ${dalilsHTML ? `
+                <div style="margin-top: 18px;">
+                    <div class="arabic-font" style="text-align: center; font-size: 17pt; font-weight: bold; text-decoration: underline; color: #1e293b; margin-bottom: 10px;">
+                        الادلة الشرعية
+                    </div>
+                    ${dalilsHTML}
+                </div>
+                ` : ''}
+
+                <div class="arabic-font" style="text-align: center; font-size: 15pt; font-weight: bold; margin-top: 25px;">
+                    والله اعلم بالصواب
+                </div>
+            `;
+
+            document.getElementById('print-area').innerHTML = html;
+        }
+
+        function downloadPDF() {
+            generatePreview();
+            window.print();
+        }
+
+        function downloadWord() {
+            generatePreview();
+            const content = document.getElementById('print-area').innerHTML;
+            const subject = document.getElementById('f-subject').value || 'Fatwa';
+            
+            const wordHTML = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' 
+                      xmlns:w='urn:schemas-microsoft-com:office:word' 
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>${subject}</title>
+                    <style>
+                        @page {
+                            size: A4;
+                            margin: 15mm 18mm 18mm 18mm;
+                        }
+                        body {
+                            font-family: 'Kalpurush', sans-serif;
+                        }
+                        .arabic-font {
+                            font-family: 'Traditional Arabic', serif;
+                            direction: rtl;
+                        }
+                        .bangla-font {
+                            font-family: 'Kalpurush', sans-serif;
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${content}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordHTML], {
+                type: 'application/msword'
+            });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Fatwa_${subject.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function saveFatwaProject() {
+            const activeEmail = localStorage.getItem('darul_ifta_active_user');
+            if (!activeEmail) {
+                alert("ফতোয়া সেভ করতে অনুগ্রহ করে প্রথমে হোম পেজ থেকে ইমেইল দিয়ে লগইন করুন!");
+                showSection('auth-section');
+                return;
+            }
+
+            const dalils = [];
+            document.querySelectorAll('.dalil-item').forEach(item => {
+                dalils.push({
+                    kitab: item.querySelector('.dalil-kitab').value,
+                    text: item.querySelector('.dalil-text').value
+                });
+            });
+
+            const project = {
+                id: Date.now(),
+                fNo: document.getElementById('f-no').value,
+                date: document.getElementById('f-date').value,
+                subject: document.getElementById('f-subject').value || "শিরোনামহীন ফতোয়া",
+                question: document.getElementById('f-question').value,
+                questioner: document.getElementById('f-questioner').value,
+                answer: document.getElementById('f-answer').value,
+                dalils: dalils
+            };
+
+            const key = 'darul_ifta_projects_' + activeEmail;
+            const existing = JSON.parse(localStorage.getItem(key) || '[]');
+            existing.unshift(project);
+            localStorage.setItem(key, JSON.stringify(existing));
+
+            alert(`ফতোয়াটি (${activeEmail}) অ্যাকাউন্টে সফলভাবে সেভ হয়েছে!`);
+        }
+
+        function openSavedFatwas() {
+            const activeEmail = localStorage.getItem('darul_ifta_active_user');
+            if (!activeEmail) {
+                alert("সংরক্ষিত ফতোয়া দেখতে প্রথমে ইমেইল দিয়ে লগইন করুন!");
+                showSection('auth-section');
+                return;
+            }
+
+            showSection('saved-section');
+            document.getElementById('saved-email-label').innerText = "ইমেইল: " + activeEmail;
+            const key = 'darul_ifta_projects_' + activeEmail;
+            const projects = JSON.parse(localStorage.getItem(key) || '[]');
+            const listDiv = document.getElementById('saved-list');
+
+            if (projects.length === 0) {
+                listDiv.innerHTML = `<p class="text-center text-gray-500 py-8">এই ইমেইলে এখনো কোনো ফতোয়া সেভ করা হয়নি।</p>`;
+                return;
+            }
+
+            listDiv.innerHTML = projects.map(p => `
+                <div class="border rounded-xl p-4 flex justify-between items-center bg-gray-50 hover:bg-emerald-50 transition">
+                    <div>
+                        <h4 class="font-bold text-lg text-emerald-900">${p.subject}</h4>
+                        <p class="text-xs text-gray-600">ফতোয়া নং: ${p.fNo || 'N/A'} | তারিখ: ${p.date}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="loadProjectToEditor(${p.id})" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold">খুলুন</button>
+                        <button onclick="deleteProject(${p.id})" class="bg-red-500 text-white px-3 py-1.5 rounded-lg text-sm">মুছুন</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadProjectToEditor(id) {
+            const activeEmail = localStorage.getItem('darul_ifta_active_user');
+            const projects = JSON.parse(localStorage.getItem('darul_ifta_projects_' + activeEmail) || '[]');
+            const p = projects.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('f-no').value = p.fNo;
+            document.getElementById('f-date').value = p.date;
+            document.getElementById('f-subject').value = p.subject;
+            document.getElementById('f-question').value = p.question;
+            document.getElementById('f-questioner').value = p.questioner;
+            document.getElementById('f-answer').value = p.answer;
+
+            document.getElementById('dalil-container').innerHTML = "";
+            dalilCount = 0;
+            if (p.dalils && p.dalils.length > 0) {
+                p.dalils.forEach(d => addDalilField(d.kitab, d.text));
+            } else {
+                addDalilField();
+            }
+
+            openFatwaEditor();
+        }
+
+        function deleteProject(id) {
+            if (!confirm("আপনি কি নিশ্চিতভাবে এই ফতোয়াটি মুছে ফেলতে চান?")) return;
+            const activeEmail = localStorage.getItem('darul_ifta_active_user');
+            const key = 'darul_ifta_projects_' + activeEmail;
+            let projects = JSON.parse(localStorage.getItem(key) || '[]');
+            projects = projects.filter(item => item.id !== id);
+            localStorage.setItem(key, JSON.stringify(projects));
+            openSavedFatwas();
+        }
+    </script>
+</body>
+</html>
